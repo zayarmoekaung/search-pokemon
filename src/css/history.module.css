@@ -1,0 +1,59 @@
+.historyContainer {
+  background: #f8f8f8;
+  border: 2px solid #d32f2f;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 20px;
+  box-shadow: 0 4px 0 #b71c1c;
+}
+
+.historyTitle {
+  color: #d32f2f;
+  text-shadow: 1px 1px 0 #fff;
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.historyList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.historyButton {
+  background: #ffeb3b;
+  border: 2px solid #fbc02d;
+  border-radius: 10px;
+  color: #212121;
+  font-weight: 600;
+  padding: 6px 12px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 0 #f57f17;
+}
+
+.historyButton:hover {
+  background: #fff176;
+  transform: translateY(-2px);
+}
+
+.toggleButton {
+  margin-top: 12px;
+  background: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 0 #1976d2;
+}
+
+.toggleButton:hover {
+  background: #64b5f6;
+  transform: translateY(-2px);
+}
