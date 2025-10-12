@@ -79,7 +79,7 @@ export default function Home() {
           <SearchInput onSearch={handleSearch} />
 
           {history.length > 0 && (
-            <SearchHistory history={history.map((name) => cachedPokemons[name]).filter(Boolean) as Pokemon[]} />
+            <SearchHistory history={history.map((name) => cachedPokemons[name]).filter(Boolean) as Pokemon[]} onView={handleSearch} />
           )}
           <PokemonResult
             pokemon={selectedPokemon || data?.pokemon}

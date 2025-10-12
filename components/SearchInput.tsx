@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import styles from '@/src/css/searchInput.module.css';
 
@@ -9,9 +9,9 @@ interface SearchInputProps {
 }
 
 export default function SearchInput({ onSearch }: SearchInputProps) {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const [searchTerm, setSearchTerm] = useState(searchParams.get('name') || '');
+  const paramName = searchParams.get('name') || '';
+  const [searchTerm, setSearchTerm] = useState(paramName);
 
   useEffect(() => {
     const name = searchParams.get('name');
@@ -24,13 +24,14 @@ export default function SearchInput({ onSearch }: SearchInputProps) {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchTerm.trim()) {
-      router.push(`/?name=${encodeURIComponent(searchTerm.toLowerCase())}`);
+      const url = `/?name=${encodeURIComponent(searchTerm.toLowerCase())}`;
+      window.history.pushState({}, '', url);
       onSearch(searchTerm.toLowerCase());
     }
   };
 
   return (
-   <form onSubmit={handleSearch} className={styles.searchForm}>
+    <form onSubmit={handleSearch} className={styles.searchForm}>
       <input
         type="text"
         value={searchTerm}
