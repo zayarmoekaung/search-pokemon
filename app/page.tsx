@@ -4,9 +4,11 @@ import { Suspense, useState, useEffect } from 'react';
 import { useQuery } from '@apollo/client/react';
 import SearchInput from '@/components/SearchInput';
 import PokemonResult from '@/components/PokemonResult';
+import LoadingPage from '@/components/LoadingPage';
 import { GET_POKEMON } from '@/graphql/queries';
 import { Pokemon } from '@/types/pokemon';
-
+import styles from '@/src/css/pokedex.module.css';
+import { pokedexFont } from '@/utils/fonts';
 export default function Home() {
   const [searchName, setSearchName] = useState('');
   const { data, loading, error } = useQuery<{ pokemon: Pokemon }>(GET_POKEMON, {
@@ -32,12 +34,17 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen p-4">
-      <h1 className="text-3xl font-bold text-center mb-6">Pokémon Search</h1>
-      <SearchInput onSearch={handleSearch} />
-      <Suspense fallback={<p>Loading Pokémon...</p>}>
-        <PokemonResult pokemon={data?.pokemon} loading={loading} error={error} />
-      </Suspense>
-    </main>
+    <Suspense fallback={<LoadingPage />}>
+      <main className={styles.main}>
+        <div className={`${styles.pokedexContainer} ${pokedexFont.className}`}>
+          <div className={styles.header}>
+            <div className={styles.led}></div>
+            <div className={styles.title}>Pokémon Search</div>
+          </div>
+          <SearchInput onSearch={handleSearch} />
+          <PokemonResult pokemon={data?.pokemon} loading={loading} error={error} query={searchName} />
+        </div>
+      </main>
+    </Suspense>
   );
 }

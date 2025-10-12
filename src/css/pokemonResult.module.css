@@ -1,0 +1,64 @@
+/* Pokémon info display */
+.displayPanel {
+  background: #222;
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.15);
+}
+
+.pokemonName {
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  margin-bottom: 0.5rem;
+  color: #ffeb3b;
+  text-align: center;
+}
+
+.pokemonName span {
+  color: #fff;
+}
+
+.typeSection {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.section h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+  color: #ffcccb;
+}
+
+.attackGroup {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+.attackGroup h4 {
+  color: #ffeb3b;
+  margin-top: 0.5rem;
+}
+
+.attackGroup ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.evolutionButton {
+  background: none;
+  border: none;
+  color: #4fc3f7;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.evolutionButton:hover {
+  color: #81d4fa;
+}

@@ -2,70 +2,87 @@
 
 import { useRouter } from 'next/navigation';
 import { Pokemon } from '@/types/pokemon';
+import TypeBadge from "./TypeBadge";
+import LoadingPage from './LoadingPage';
+import ErrorPage from './ErrorPage';
+import NoPokemonPage from './NoPokemonPage';
+import styles from "@/src/css/pokemonResult.module.css"
 
 interface PokemonResultProps {
   pokemon: Pokemon | null | undefined;
   loading: boolean;
   error: any;
+  query?: string;
 }
 
-export default function PokemonResult({ pokemon, loading, error }: PokemonResultProps) {
+export default function PokemonResult({ pokemon, loading, error, query }: PokemonResultProps) {
   const router = useRouter();
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error.message}</p>;
-  if (!pokemon) return <p>No Pokémon found.</p>;
+  if (loading) return <LoadingPage />;
+  if (error) return <ErrorPage message={error.message} />;
+  if (!pokemon) return <NoPokemonPage query={query}/>  ;
 
   const handleEvolutionClick = (name: string) => {
     router.push(`/?name=${encodeURIComponent(name.toLowerCase())}`);
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-4 border rounded shadow">
-      <h2 className="text-2xl font-bold">{pokemon.name} (#{pokemon.number})</h2>
-      <p><strong>Types:</strong> {pokemon.types.join(', ')}</p>
-      <h3 className="text-xl font-semibold mt-4">Attacks</h3>
-      <div className="ml-4">
-        <h4 className="font-medium">Fast Attacks:</h4>
-        <ul className="list-disc ml-6">
-          {pokemon.attacks.fast.map((attack) => (
-            <li key={attack.name}>
-              {attack.name} ({attack.type}, {attack.damage} damage)
-            </li>
-          ))}
-        </ul>
-        <h4 className="font-medium mt-2">Special Attacks:</h4>
-        <ul className="list-disc ml-6">
-          {pokemon.attacks.special.map((attack) => (
-            <li key={attack.name}>
-              {attack.name} ({attack.type}, {attack.damage} damage)
-            </li>
-          ))}
-        </ul>
-      </div>
-      <h3 className="text-xl font-semibold mt-4">Evolutions</h3>
-    {pokemon.evolutions ? (
-              <ul className="list-disc ml-6">
-        {pokemon.evolutions.length > 0 ? (
-          pokemon.evolutions.map((evolution) => (
-            <li key={evolution.id}>
-              <button
-                onClick={() => handleEvolutionClick(evolution.name)}
-                className="text-blue-500 hover:underline"
-              >
-                {evolution.name} (#{evolution.number})
-              </button>
-            </li>
-          ))
-        ) : (
-          <li>No evolutions</li>
-        )}
-      </ul>
-    ) :(
-        <p>No evolutions</p>
-    )
+    <>
+    {pokemon && (
+        <div className={styles.displayPanel}>
+          <h2 className={styles.pokemonName}>
+            {pokemon.name} <span>#{pokemon.number}</span>
+          </h2>
 
-    }
-    </div>
+          <div className={styles.typeSection}>
+            {pokemon.types.map((type) => (
+              <TypeBadge key={type} type={type} />
+            ))}
+          </div>
+
+          <div className={styles.section}>
+            <h3>Attacks</h3>
+            <div className={styles.attackGroup}>
+              <h4>Fast Attacks:</h4>
+              <ul>
+                {pokemon.attacks.fast.map((atk) => (
+                  <li key={atk.name}>
+                    {atk.name} ({atk.type}, {atk.damage} dmg)
+                  </li>
+                ))}
+              </ul>
+              <h4>Special Attacks:</h4>
+              <ul>
+                {pokemon.attacks.special.map((atk) => (
+                  <li key={atk.name}>
+                    {atk.name} ({atk.type}, {atk.damage} dmg)
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className={styles.section}>
+            <h3>Evolutions</h3>
+            <ul>
+              {pokemon.evolutions?.length ? (
+                pokemon.evolutions.map((evo) => (
+                  <li key={evo.id}>
+                    <button
+                      onClick={() => handleEvolutionClick(evo.name)}
+                      className={styles.evolutionButton}
+                    >
+                      {evo.name} (#{evo.number})
+                    </button>
+                  </li>
+                ))
+              ) : (
+                <li>No evolutions</li>
+              )}
+            </ul>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
+import styles from '@/src/css/searchInput.module.css';
 
 interface SearchInputProps {
   onSearch: (name: string) => void;
@@ -29,17 +30,14 @@ export default function SearchInput({ onSearch }: SearchInputProps) {
   };
 
   return (
-    <form onSubmit={handleSearch} className="mb-4">
+   <form onSubmit={handleSearch} className={styles.searchForm}>
       <input
         type="text"
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         placeholder="Enter Pokémon name"
-        className="border p-2 rounded w-full max-w-md"
       />
-      <button type="submit" className="ml-2 p-2 bg-blue-500 text-white rounded">
-        Search
-      </button>
+      <button type="submit">Search</button>
     </form>
   );
 }
